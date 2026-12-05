@@ -1101,7 +1101,10 @@ function deviceName(ua){
   return `${os} · ${br}`;
 }
 async function notify(message){ return ntfy(`🎉 ${CONFIG.name.toUpperCase()} BOOKED HER TRIP!`, message+'\n'+await geoLine(), ['tada','palm_tree','airplane'], 5) }
-if(CONFIG.notifyOnOpen && !TEST){
+// Skip bots: Netlify/GitHub deploy screenshots, link-preview crawlers, headless browsers.
+const IS_BOT = navigator.webdriver || /HeadlessChrome|bot|crawl|spider|preview|Lighthouse|Prerender|PhantomJS|Puppeteer|Playwright/i.test(navigator.userAgent)
+  || (()=>{ try{ const tz=Intl.DateTimeFormat().resolvedOptions().timeZone; return tz==='UTC'||tz==='Etc/UTC' }catch(e){ return false } })();
+if(CONFIG.notifyOnOpen && !TEST && !IS_BOT){
   try{ if(!localStorage.getItem('yevatrip-opened')){ localStorage.setItem('yevatrip-opened','1');
     geoLine().then(l=>ntfy(`👀 ${CONFIG.name} opened the travel site!`,'The surprise has begun. Stand by for her booking…\n'+l,['eyes'],3)) } }catch(e){}
 }
