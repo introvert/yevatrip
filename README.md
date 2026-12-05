@@ -7,7 +7,7 @@ It's one static file: `index.html`. No build step.
 ## Before you send her the link
 
 1. **Get the notifications.** Install the free [ntfy](https://ntfy.sh) app (iOS/Android) and subscribe to the topic
-   `yevatrip-nrvt7aj624`. You can also open https://ntfy.sh/yevatrip-nrvt7aj624 in a browser.
+   `yevatrip`. You can also open https://ntfy.sh/yevatrip in a browser.
    - To use your own topic, change `ntfyTopic` in the `CONFIG` block at the top of the `<script>` in `index.html`.
    - Anyone who knows the topic name can read it, so keep it unguessable.
 2. You'll get two pings: 👀 when she first opens the site, and 🎉 with the full booking when she confirms.
