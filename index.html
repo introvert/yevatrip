@@ -1059,24 +1059,46 @@ async function ntfy(title,message,tags,priority=4){
 let geoP=null;
 function withTimeout(p,ms){ return Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]) }
 function flagOf(cc){ return cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0))):'🏳️' }
+const tryJson=url=>fetch(url,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+// Two independent IP lookups run in parallel, so one wrong database can be spotted.
+const GEO_SOURCES=[
+  ['ipwho.is', async()=>{ const g=await tryJson('https://ipwho.is/'); return g&&g.success!==false&&g.country?
+     {ip:g.ip,country:g.country,cc:g.country_code,city:g.city,region:g.region,org:g.connection&&(g.connection.org||g.connection.isp),tz:g.timezone&&g.timezone.id}:null }],
+  ['geojs.io', async()=>{ const g=await tryJson('https://get.geojs.io/v1/ip/geo.json'); return g&&g.country?
+     {ip:g.ip,country:g.country,cc:g.country_code,city:g.city,region:g.region,org:g.organization_name,tz:g.timezone}:null }],
+];
+const CLOUD=/google|amazon|aws|microsoft|azure|cloudflare|digitalocean|ovh|hetzner|linode|akamai|oracle|vultr|apple|icloud|private relay|m247|datacamp|nord|express ?vpn|proton|mullvad|surfshark|zscaler|anthropic|facebook|meta platforms/i;
 function getGeo(){
   if(geoP) return geoP;
   const tz=(()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone }catch(e){ return '' } })();
-  const lang=navigator.language||'';
-  const tryJson=url=>fetch(url).then(r=>r.ok?r.json():null).catch(()=>null);
-  geoP=withTimeout((async()=>{
-    let g=await tryJson('https://ipwho.is/');
-    if(g&&g.success!==false&&g.country) return {country:g.country,cc:g.country_code,city:g.city,region:g.region};
-    g=await tryJson('https://get.geojs.io/v1/ip/geo.json');
-    if(g&&g.country) return {country:g.country,cc:g.country_code,city:g.city,region:g.region};
-    return null;
-  })(),5000).then(g=>({...(g||{}),tz,lang}));
+  const lang=(navigator.languages&&navigator.languages.join(', '))||navigator.language||'';
+  geoP=Promise.all(GEO_SOURCES.map(([name,fn])=>withTimeout(fn(),5000).then(g=>g&&{...g,src:name}).catch(()=>null)))
+    .then(list=>({hits:list.filter(Boolean),tz,lang,ua:navigator.userAgent}));
   return geoP;
 }
 async function geoLine(){
-  const g=await getGeo();
-  const place=g.country?`${flagOf(g.cc)} ${[g.city,g.country].filter(Boolean).join(', ')}`:'🌍 Unknown (location lookup blocked)';
-  return `🌍 Location: ${place}${g.tz?` · 🕐 ${g.tz}`:''}${g.lang?` · 🗣 ${g.lang}`:''}`;
+  const g=await getGeo(), h=g.hits, lines=[];
+  if(!h.length) lines.push('🌍 Location: unknown (lookup blocked, maybe an ad blocker)');
+  else{
+    const main=h[0];
+    lines.push(`🌍 Location: ${flagOf(main.cc)} ${[main.city,main.region,main.country].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(', ')}`);
+    const other=h.find(x=>x!==main&&(x.cc!==main.cc||(x.city&&main.city&&x.city!==main.city)));
+    if(other) lines.push(`   (${other.src} says: ${flagOf(other.cc)} ${[other.city,other.country].filter(Boolean).join(', ')})`);
+    lines.push(`🔌 IP: ${main.ip||'?'}${main.org?` · ${main.org}`:''}`);
+    const warn=[];
+    if(main.org&&CLOUD.test(main.org)) warn.push('looks like a VPN / iCloud Private Relay / cloud server');
+    if(g.tz==='UTC'||g.tz==='Etc/UTC') warn.push('device clock is UTC, probably a bot or link preview');
+    else if(main.tz&&g.tz&&main.tz!==g.tz) warn.push(`device timezone ${g.tz} ≠ IP timezone ${main.tz}`);
+    if(warn.length) lines.push('⚠️ '+warn.join('; '));
+  }
+  lines.push(`🕐 Device timezone: ${g.tz||'?'} · 🗣 ${g.lang||'?'}`);
+  lines.push(`📱 ${deviceName(g.ua)}`);
+  return lines.join('\n');
+}
+function deviceName(ua){
+  const os=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'Unknown device';
+  const br=/HeadlessChrome/.test(ua)?'Headless Chrome (bot!)':/Edg\//.test(ua)?'Edge':/CriOS|Chrome\//.test(ua)?'Chrome':/FxiOS|Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'browser';
+  return `${os} · ${br}`;
 }
 async function notify(message){ return ntfy(`🎉 ${CONFIG.name.toUpperCase()} BOOKED HER TRIP!`, message+'\n'+await geoLine(), ['tada','palm_tree','airplane'], 5) }
 if(CONFIG.notifyOnOpen && !TEST){
