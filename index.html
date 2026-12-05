@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>YEVA TRAVEL ★ Winter Escapes Agency</title>
 <meta name="description" content="The only travel agency that exclusively serves birthday queens named Yeva.">
+<meta name="theme-color" content="#ff2fb3">
+<meta property="og:title" content="YEVA TRAVEL ★ Winter Escapes Agency">
+<meta property="og:description" content="🎂 You have (1) unclaimed WINTER ESCAPE VOUCHER. Pick your destination, birthday queen. 🌴🛼">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://introvert.github.io/yevatrip/">
+<meta property="og:image" content="https://introvert.github.io/yevatrip/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,8 +37,17 @@ img,svg{display:block}
 .marquee{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--yellow);border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap;font-family:var(--pixel);font-size:11px;line-height:28px;height:31px}
 .marquee span{display:inline-block;padding-left:100%;animation:marq 28s linear infinite}
 @keyframes marq{to{transform:translateX(-100%)}}
-.sound-btn{position:fixed;top:40px;right:10px;z-index:60;font-family:var(--pixel);font-size:10px;background:var(--win);border:2px solid;border-color:#fff #404040 #404040 #fff;padding:8px 10px;box-shadow:3px 3px 0 var(--ink)}
+.sound-dock{position:fixed;top:40px;right:10px;z-index:60;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.sound-btn{font-family:var(--pixel);font-size:10px;background:var(--win);border:2px solid;border-color:#fff #404040 #404040 #fff;padding:8px 10px;box-shadow:3px 3px 0 var(--ink)}
 .sound-btn:active{border-color:#404040 #fff #fff #404040}
+.sound-btn.on{background:var(--lime)}
+.cc{position:fixed;left:12px;bottom:14px;z-index:190;max-width:min(360px,80vw);background:rgba(0,0,0,.82);color:#fff;font-family:var(--term);font-size:22px;line-height:1.1;padding:6px 10px;border-left:4px solid var(--yellow);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none}
+.cc.on{opacity:1;transform:none}
+.cc small{display:block;font-family:var(--pixel);font-size:8px;color:var(--yellow);margin-bottom:3px}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:10px;margin-left:6px;vertical-align:middle}
+.eq b{width:3px;background:currentColor;height:30%;animation:eq .5s ease-in-out infinite alternate}
+.eq b:nth-child(2){animation-delay:-.2s}.eq b:nth-child(3){animation-delay:-.35s}
+@keyframes eq{to{height:100%}}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;padding-top:31px;
@@ -183,12 +200,34 @@ img,svg{display:block}
 .dest.sel{background:var(--yellow);box-shadow:6px 6px 0 var(--hot);transform:rotate(-1.5deg) scale(1.03)}
 .dest.sel::after{content:'PICKED!';position:absolute;bottom:10px;right:8px;font-family:var(--pixel);font-size:10px;color:#e0004a;border:3px solid #e0004a;padding:4px 6px;transform:rotate(-12deg);background:rgba(255,255,255,.7)}
 .dest.flash{background:var(--cyan)}
+.dests{padding-top:8px}
+.dest.rec{box-shadow:5px 5px 0 var(--hot);border-width:4px}
+.dest .badge{position:absolute;top:-13px;left:8px;font-family:var(--pixel);font-size:8px;line-height:1.3;background:var(--lime);color:var(--ink);border:2px solid var(--ink);padding:4px 6px;transform:rotate(-4deg);box-shadow:2px 2px 0 var(--ink);animation:wobble 2.2s ease-in-out infinite;z-index:1}
+.dest.off{cursor:not-allowed;background:repeating-linear-gradient(45deg,#e9e9e9 0 10px,#d6d6d6 10px 20px);box-shadow:5px 5px 0 #888;filter:grayscale(1)}
+.dest.off>*{opacity:.5}
+.dest.off:hover{transform:none;box-shadow:5px 5px 0 #888}
+.dest.off:hover .em{transform:none}
+.dest.off::after{content:'🚫 DISABLED';position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);font-family:var(--pixel);font-size:11px;color:#e0004a;border:3px solid #e0004a;padding:6px 8px;background:#fff;white-space:nowrap;filter:grayscale(0)}
+.dest.off.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.legend{font-size:15px;margin-bottom:14px}
+.legend b{font-family:var(--pixel);font-size:9px;background:var(--lime);border:2px solid var(--ink);padding:3px 5px}
 .dest.custom input{margin-top:8px;width:100%;padding:8px;border:2px solid var(--ink);font-size:16px;background:#fff}
 .spin-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
 
 .date-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .field{background:#fff;border:3px solid var(--ink);padding:14px;box-shadow:5px 5px 0 var(--teal)}
 .field label{display:block;font-family:var(--pixel);font-size:11px;margin-bottom:10px}
+.windows{display:flex;flex-direction:column;gap:14px}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;background:#fff;border:3px solid var(--ink);padding:12px;box-shadow:5px 5px 0 var(--teal);position:relative;animation:panelIn .35s cubic-bezier(.2,1.4,.4,1)}
+.wrow:nth-child(2n){box-shadow:5px 5px 0 var(--pink)}
+.wrow:nth-child(3n){box-shadow:5px 5px 0 var(--orange)}
+.wrow .wn{position:absolute;top:-12px;left:10px;font-family:var(--pixel);font-size:8px;background:var(--yellow);border:2px solid var(--ink);padding:3px 6px}
+.wrow label{display:block;font-family:var(--pixel);font-size:10px;margin-bottom:8px}
+.wrow input[type=date]{width:100%;font-family:var(--term);font-size:22px;padding:6px 8px;border:2px inset #808080;background:#fffbe6;min-height:46px}
+.wrow .rm{width:44px;height:46px;font-size:18px;background:var(--win);border:2px solid;border-color:#fff #404040 #404040 #fff}
+.wrow .rm[hidden]{display:none}
+.add-win{margin-top:16px}
 .field input[type=date]{width:100%;font-family:var(--term);font-size:26px;padding:6px 8px;border:2px inset #808080;background:#fffbe6;min-height:48px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .chip{font-family:var(--comic);font-weight:700;font-size:16px;padding:10px 14px;background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);transition:transform .1s}
@@ -310,6 +349,9 @@ body.disco .hero,body.disco .book,body.disco .promises{animation:disco 1.2s line
   .stamp{bottom:10px;right:10px}
   .starburst.b{display:none}
   .win-menu{display:none}
+  .wrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:16px}
+  .wrow .rm{position:absolute;top:-14px;right:8px;width:34px;height:30px;font-size:14px}
+  .sound-btn{font-size:8px;padding:6px 8px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important}
@@ -353,7 +395,11 @@ body.disco .hero,body.disco .book,body.disco .promises{animation:disco 1.2s line
 </svg>
 
 <div class="marquee" aria-hidden="true"><span>★ WELCOME TO YEVA TRAVEL AGENCY ★ NOW BOOKING WINTER ESCAPES ★ 100% SNOW-FREE GUARANTEE ★ BIRTHDAY QUEENS FLY FREE ★ ROLLER SKATES WELCOME ON ALL FLIGHTS ★ YOU ARE THE 1,000,000th VISITOR!!! (not a scam) ★ PLEASE SIGN OUR GUESTBOOK ★ BEST VIEWED IN NETSCAPE NAVIGATOR 4.0 ★</span></div>
-<button class="sound-btn" id="soundBtn" aria-label="Toggle music">♫ MIDI: OFF</button>
+<div class="sound-dock">
+  <button class="sound-btn" id="soundBtn" aria-label="Toggle birthday music">♫ MIDI: OFF</button>
+  <button class="sound-btn" id="weirdBtn" aria-label="Toggle weird background sounds">🔊 WEIRD: OFF</button>
+</div>
+<div class="cc" id="cc" aria-live="polite"><small>[CC] NOW PLAYING</small><span id="ccText"></span></div>
 
 <!-- ================= HERO ================= -->
 <header class="hero" id="top">
@@ -430,6 +476,7 @@ body.disco .hero,body.disco .book,body.disco .promises{animation:disco 1.2s line
       <div class="panel on" data-panel="0">
         <div class="q">Where should we send you, birthday girl? 🌍</div>
         <div class="q-sub">Pick a warm spot. Winter can't find you there.</div>
+        <div class="legend"><b>⭐ AGENTS' PICK</b> = your travel agents secretly recommend these 😉</div>
         <div class="dests" id="dests"></div>
         <div class="spin-row">
           <button class="btn cyan" id="spinBtn">🎰 I can't decide — spin it!</button>
@@ -442,19 +489,19 @@ body.disco .hero,body.disco .book,body.disco .promises{animation:disco 1.2s line
 
       <!-- STEP 2 -->
       <div class="panel" data-panel="1">
-        <div class="q">When do we kidnap you? 📅</div>
-        <div class="q-sub">Pick your dates. We'll handle the escape plan.</div>
-        <div class="date-grid">
-          <div class="field"><label for="dDep">🛫 TAKE OFF</label><input type="date" id="dDep"></div>
-          <div class="field" style="box-shadow:5px 5px 0 var(--pink)"><label for="dRet">🛬 COME BACK (sadly)</label><input type="date" id="dRet"></div>
-        </div>
-        <div class="chips" id="lenChips">
+        <div class="q">When are you free? 📅</div>
+        <div class="q-sub">Add every stretch of days you could escape. Your agents will pick the perfect flights inside them (exact dates stay top secret 🤫).</div>
+        <div class="windows" id="windows"></div>
+        <button class="btn ghost add-win" id="addWin" type="button">➕ Add another free window</button>
+
+        <div class="sec-label">⏱️ HOW LONG SHOULD THE ESCAPE BE?</div>
+        <div class="chips" id="lenChips" style="margin-top:0">
           <button class="chip" data-len="4">🏃 Long weekend</button>
-          <button class="chip" data-len="7">🌴 One week</button>
-          <button class="chip" data-len="10">🍹 10 days</button>
+          <button class="chip on" data-len="7">🌴 About a week</button>
+          <button class="chip" data-len="10">🍹 ~10 days</button>
           <button class="chip" data-len="14">🙈 Two weeks (boss won't notice)</button>
+          <button class="chip" data-len="0">🤑 As long as possible</button>
         </div>
-        <label class="check"><input type="checkbox" id="flex"> My dates are flexible-ish (± a few days)</label>
         <div class="nights" id="nights">&gt; AWAITING DATES<span class="blink">_</span></div>
         <div class="panel-nav">
           <button class="btn ghost" data-prev="1">◀ Back</button>
@@ -611,22 +658,24 @@ const CONFIG = {
 };
 // Add ?test to the URL to try the page without sending notifications or saving anything.
 const TEST = new URLSearchParams(location.search).has('test');
-const STORE_KEY = 'yevatrip-booking-v1';
+const STORE_KEY = 'yevatrip-booking-v2';
 
 /* ---------- data ---------- */
 const DESTS = [
+  {id:'thailand', rec:1, em:'🐘', nm:'Thailand', wh:'Bangkok & islands', tp:'31°', code:'BKK', jk:'Pad thai for breakfast. And lunch. And dinner.'},
+  {id:'tulum', rec:1, em:'🌮', nm:'Tulum', wh:'Mexico', tp:'29°', code:'TQO', jk:'Cenotes, tacos & zero snow shovels.'},
+  {id:'bali', rec:1, em:'🌺', nm:'Bali', wh:'Indonesia', tp:'30°', code:'DPS', jk:'Rice terraces, smoothie bowls, spiritual glow-up.'},
   {id:'tenerife', em:'🌋', nm:'Tenerife', wh:'Canary Islands', tp:'24°', code:'TFS', jk:'Volcano + beach combo. Winter? Never heard of her.'},
-  {id:'thailand', em:'🐘', nm:'Thailand', wh:'Bangkok & islands', tp:'31°', code:'BKK', jk:'Pad thai for breakfast. And lunch. And dinner.'},
-  {id:'tulum', em:'🌮', nm:'Tulum', wh:'Mexico', tp:'29°', code:'TQO', jk:'Cenotes, tacos & zero snow shovels.'},
   {id:'maldives', em:'🐠', nm:'Maldives', wh:'Indian Ocean', tp:'30°', code:'MLE', jk:'Basically a Windows 98 screensaver you can live in.'},
-  {id:'miami', em:'🛼', nm:'Miami', wh:'Florida, USA', tp:'25°', code:'MIA', jk:'Roller skating on Ocean Drive. Extremely on brand.'},
-  {id:'bali', em:'🌺', nm:'Bali', wh:'Indonesia', tp:'30°', code:'DPS', jk:'Rice terraces, smoothie bowls, spiritual glow-up.'},
   {id:'capeverde', em:'🐢', nm:'Cape Verde', wh:'Atlantic Ocean', tp:'26°', code:'SID', jk:'Turtles, ocean breeze & no dress code.'},
   {id:'rio', em:'🦜', nm:'Rio de Janeiro', wh:'Brazil', tp:'30°', code:'GIG', jk:'It is literally summer there. And carnival season.'},
   {id:'dubai', em:'🐪', nm:'Dubai', wh:'UAE', tp:'26°', code:'DXB', jk:'Desert dunes by day, fancy pools by night.'},
   {id:'egypt', em:'🐫', nm:'Hurghada', wh:'Red Sea, Egypt', tp:'24°', code:'HRG', jk:'Coral reefs, pyramids nearby, eternal sunshine.'},
+  {id:'miami', off:1, em:'🛼', nm:'Miami', wh:'Florida, USA', tp:'25°', code:'MIA', jk:'Roller skating on Ocean Drive… if only.',
+    offMsg:'🚫 Miami is disabled. The roller skaters booked every single seat. 🛼'},
   {id:'mystery', em:'🎁', nm:'Mystery Trip', wh:'??? classified', tp:'??°', code:'???', jk:'Let the agents surprise you. Trust issues? Never heard of them.'},
 ];
+const LENS={4:'Long weekend (3–4 nights)',7:'About a week',10:'~10 days',14:'Two weeks',0:'As long as possible'};
 const MUSTS = ['🏊 Pool','🍹 Umbrella cocktails','🛼 Roller skating','💆 Spa day','🤿 Snorkeling','😴 Sleeping till noon','🌅 Sunset views','🍕 Unlimited snacks','📸 Insta spots','🐬 Animals!'];
 const VIBES = [
   [0,'🛌','Horizontal in a hammock. Do not disturb.'],
@@ -659,40 +708,105 @@ const nightsBetween=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),ms)}
 
 /* ---------- state ---------- */
-const state = {dest:null, custom:'', dep:'', ret:'', flex:false, crew:'', vibe:50, musts:[], note:''};
+const state = {dest:null, custom:'', windows:[{from:'',to:''}], len:7, crew:'', vibe:50, musts:[], note:''};
 
-/* ---------- audio (tiny chiptune synth) ---------- */
-let actx=null, musicOn=false, musicTimer=null;
-function ac(){ if(!actx){ try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){} } if(actx&&actx.state==='suspended') actx.resume(); return actx }
-function tone(freq,start,dur,type='square',vol=.06){
+/* ---------- audio: chiptune synth + weird ambience (all generated, no files) ---------- */
+let actx=null, master=null, musicBus=null, musicOn=false, musicTimer=null;
+let weirdOn=false, ambBus=null, ambNodes=[], ambTimer=null, lastWeird=-1;
+function ac(){
+  if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); master=actx.createGain(); master.connect(actx.destination) }catch(e){ return null } }
+  if(actx.state==='suspended') actx.resume(); return actx;
+}
+const now=()=>{ const a=ac(); return a?a.currentTime:0 };
+function tone(freq,start,dur,type='square',vol=.06,out){
   const a=ac(); if(!a) return;
   const o=a.createOscillator(), g=a.createGain();
   o.type=type; o.frequency.value=freq;
   g.gain.setValueAtTime(0,start); g.gain.linearRampToValueAtTime(vol,start+.01);
   g.gain.exponentialRampToValueAtTime(.0001,start+dur*.95);
-  o.connect(g).connect(a.destination); o.start(start); o.stop(start+dur);
+  o.connect(g).connect(out||master); o.start(start); o.stop(start+dur);
 }
-function blip(up=true){ const a=ac(); if(!a) return; const t=a.currentTime;
-  tone(up?660:440,t,.07,'square',.04); tone(up?990:330,t+.06,.09,'square',.04) }
-function fanfare(){ const a=ac(); if(!a) return; const t=a.currentTime;
-  [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,t+i*.11,.16,'square',.05)) }
-const mf=m=>440*Math.pow(2,(m-69)/12);
+function sweep(type,f0,f1,s,dur,vol,out,lin){
+  const a=ac(); if(!a) return null;
+  const o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.setValueAtTime(f0,s);
+  lin?o.frequency.linearRampToValueAtTime(f1,s+dur):o.frequency.exponentialRampToValueAtTime(f1,s+dur);
+  g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(vol,s+.015); g.gain.setValueAtTime(vol,s+dur*.7); g.gain.exponentialRampToValueAtTime(.0001,s+dur);
+  o.connect(g).connect(out||master); o.start(s); o.stop(s+dur+.05); return o;
+}
+function vibrato(o,rate,depth,s,dur){ if(!o) return; const l=actx.createOscillator(), g=actx.createGain(); l.frequency.value=rate; g.gain.value=depth; l.connect(g).connect(o.frequency); l.start(s); l.stop(s+dur+.05) }
+let noiseBuf=null;
+function noise(){ const a=ac(); if(!noiseBuf){ noiseBuf=a.createBuffer(1,a.sampleRate*2,a.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1 }
+  const n=a.createBufferSource(); n.buffer=noiseBuf; return n }
+function noiseBurst(s,dur,freq,q,vol,out){ const a=ac(); if(!a) return; const n=noise(), f=a.createBiquadFilter(), g=a.createGain();
+  f.type='bandpass'; f.frequency.value=freq; f.Q.value=q; g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(vol,s+dur*.3); g.gain.exponentialRampToValueAtTime(.0001,s+dur);
+  n.connect(f).connect(g).connect(out||master); n.start(s); n.stop(s+dur) }
+function blip(up=true){ const t=now(); tone(up?660:440,t,.07,'square',.04); tone(up?990:330,t+.06,.09,'square',.04) }
+function fanfare(){ const t=now(); [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,t+i*.11,.16,'square',.05)) }
+function quack(s,o){ const a=ac(); if(!a) return; for(let i=0;i<2;i++){ const t=s+i*.2, x=a.createOscillator(), f=a.createBiquadFilter(), g=a.createGain();
+  x.type='sawtooth'; x.frequency.setValueAtTime(340,t); x.frequency.linearRampToValueAtTime(210,t+.13); f.type='bandpass'; f.frequency.value=1100; f.Q.value=3;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.14,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+.15);
+  x.connect(f).connect(g).connect(o||master); x.start(t); x.stop(t+.16) } }
+function sadTrombone(s,o){ [311,294,277].forEach((f,i)=>sweep('sawtooth',f,f*.99,s+i*.38,.36,.025,o)); const x=sweep('sawtooth',262,250,s+1.14,1.1,.025,o); vibrato(x,6,7,s+1.14,1.1) }
+function airhorn(s,o){ [0,.22,.44].forEach((d,i)=>{ const dur=i===2?.7:.18; [440,554,659].forEach(f=>sweep('sawtooth',f,f*.97,s+d,dur,.014,o)) }) }
+// [emoji, closed caption, sound]
+const WEIRD=[
+  ['🐦','a seagull judges you from afar',(s,o)=>{ for(let i=0;i<3;i++){ const t=s+i*.3; sweep('sawtooth',1900,2400,t,.07,.018,o,1); sweep('sawtooth',2400,950,t+.07,.2,.018,o) } }],
+  ['📠','dial-up modem screaming',(s,o)=>{ tone(1270,s,.25,'sine',.035,o); tone(2100,s+.3,.35,'sine',.035,o); for(let i=0;i<16;i++) tone(600+Math.random()*2200,s+.7+i*.045,.05,'square',.012,o); noiseBurst(s+1.45,.7,1800,1.2,.06,o) }],
+  ['🎯','mysterious BOING',(s,o)=>{ const x=sweep('sine',650,90,s,.7,.08,o); vibrato(x,28,45,s,.7) }],
+  ['🪈','slide whistle of destiny',(s,o)=>{ sweep('sine',450,1500,s,.45,.05,o,1); sweep('sine',1500,650,s+.45,.4,.05,o,1) }],
+  ['👾','laser pew pew pew',(s,o)=>{ for(let i=0;i<3;i++) sweep('square',1800,110,s+i*.18,.16,.025,o) }],
+  ['🦆','a duck has entered the chat',(s,o)=>quack(s,o)],
+  ['🥚','tamagotchi is hungry again',(s,o)=>{ [0,.12,.24,.5].forEach(d=>tone(2350,s+d,.07,'square',.02,o)) }],
+  ['📼','cassette rewinding aggressively',(s,o)=>{ const x=sweep('sawtooth',120,2600,s,1.1,.014,o); vibrato(x,9,20,s,1.1); noiseBurst(s,1.1,3000,.8,.025,o) }],
+  ['🐄','more cowbell',(s,o)=>{ [0,.25,.5,.62].forEach(d=>{ tone(545,s+d,.18,'square',.02,o); tone(815,s+d,.18,'square',.015,o) }) }],
+  ['🐬','dolphin gossip',(s,o)=>{ for(let i=0;i<5;i++) sweep('sine',2600+Math.random()*800,3900,s+i*.11,.08,.025,o) }],
+  ['🎺','sad trombone (for winter)',(s,o)=>sadTrombone(s,o)],
+  ['📢','AIRHORN',(s,o)=>airhorn(s,o)],
+  ['🌊','a big wave says hi',(s,o)=>noiseBurst(s,1.8,450,.6,.12,o)],
+  ['🛼','roller skaters zooming past',(s,o)=>{ const n=noise(),f=actx.createBiquadFilter(),g=actx.createGain(); f.type='lowpass'; f.frequency.value=260;
+      g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(.22,s+.8); g.gain.linearRampToValueAtTime(0,s+1.8); n.connect(f).connect(g).connect(o); n.start(s); n.stop(s+1.9) }],
+  ['🐸','a tropical frog. ribbit.',(s,o)=>{ for(let i=0;i<2;i++){ const x=sweep('square',160,120,s+i*.22,.14,.03,o); vibrato(x,40,30,s+i*.22,.14) } }],
+];
+function caption(em,txt){ $('#ccText').textContent=`${em} [${txt}]`; const c=$('#cc'); c.classList.add('on'); clearTimeout(caption.t); caption.t=setTimeout(()=>c.classList.remove('on'),2800) }
+function weird(i,out){ const a=ac(); if(!a) return; const w=WEIRD[i]; w[2](a.currentTime+.05,out||master); caption(w[0],w[1]) }
+function weirdBy(em){ const i=WEIRD.findIndex(w=>w[0]===em); if(i>=0) weird(i) }
+function startAmbience(){
+  const a=ac(); if(!a) return;
+  ambBus=a.createGain(); ambBus.connect(master);
+  // ocean: looping noise through a lowpass, swelling slowly
+  const n=noise(); n.loop=true; const lp=a.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=380;
+  const g=a.createGain(); g.gain.value=.05; const lfo=a.createOscillator(); lfo.frequency.value=.09; const lg=a.createGain(); lg.gain.value=.045;
+  lfo.connect(lg).connect(g.gain); n.connect(lp).connect(g).connect(ambBus); n.start(); lfo.start();
+  // warped-cassette vaporwave pad
+  const pad=a.createGain(); pad.gain.value=.012; const pf=a.createBiquadFilter(); pf.type='lowpass'; pf.frequency.value=900; pf.connect(pad).connect(ambBus);
+  const wob=a.createOscillator(); wob.frequency.value=.23; const wg=a.createGain(); wg.gain.value=14; wob.connect(wg); wob.start();
+  const oscs=[110,138.6,164.8,207.7].map(f=>{ const o=a.createOscillator(); o.type='sawtooth'; o.frequency.value=f; wg.connect(o.detune); o.connect(pf); o.start(); return o });
+  ambNodes=[n,lfo,wob,...oscs];
+  scheduleWeird(2500);
+}
+function scheduleWeird(ms){ clearTimeout(ambTimer); ambTimer=setTimeout(()=>{ if(!weirdOn||!ambBus) return; let i; do{ i=Math.random()*WEIRD.length|0 }while(i===lastWeird); lastWeird=i; weird(i,ambBus); scheduleWeird(4500+Math.random()*6000) },ms) }
+function stopAmbience(){ clearTimeout(ambTimer); ambNodes.forEach(n=>{ try{n.stop()}catch(e){} }); ambNodes=[]; if(ambBus){ ambBus.disconnect(); ambBus=null } }
+const EQ='<span class="eq"><b></b><b></b><b></b></span>';
+function setWeird(on){ if(on===weirdOn) return; weirdOn=on; const b=$('#weirdBtn'); b.innerHTML=on?'🔊 WEIRD: ON'+EQ:'🔊 WEIRD: OFF'; b.classList.toggle('on',on); on?startAmbience():stopAmbience() }
 // Happy Birthday (public domain) — [midi, beats]
+const mf=m=>440*Math.pow(2,(m-69)/12);
 const HB=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],
           [67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
 function playSong(){
-  const a=ac(); if(!a) return; const beat=.36; let t=a.currentTime+.05, total=0;
+  const a=ac(); if(!a) return; const beat=.36, t0=a.currentTime+.05; let t=t0, total=0;
+  if(musicBus) musicBus.disconnect(); musicBus=a.createGain(); musicBus.connect(master);
   const bass=[48,48,43,43,48,48,43,48,48,48,53,53,48,43,48];
-  HB.forEach(([m,b])=>{ tone(mf(m),t,b*beat*.95,'square',.05); t+=b*beat; total+=b });
-  for(let i=0;i<Math.ceil(total/2);i++){ tone(mf(bass[i%bass.length]),a.currentTime+.05+i*2*beat,beat*1.6,'triangle',.08) }
-  musicTimer=setTimeout(()=>{ if(musicOn) playSong() }, (total*beat+1.2)*1000);
+  HB.forEach(([m,b])=>{ tone(mf(m),t,b*beat*.95,'square',.05,musicBus); t+=b*beat; total+=b });
+  for(let i=0;i<Math.ceil(total/2);i++) tone(mf(bass[i%bass.length]),t0+i*2*beat,beat*1.6,'triangle',.08,musicBus);
+  musicTimer=setTimeout(()=>{ if(musicOn) playSong() },(total*beat+1.2)*1000);
 }
 function setMusic(on){
-  musicOn=on; $('#soundBtn').textContent=on?'♫ MIDI: ON':'♫ MIDI: OFF';
+  musicOn=on; const b=$('#soundBtn'); b.innerHTML=on?'♫ MIDI: ON'+EQ:'♫ MIDI: OFF'; b.classList.toggle('on',on);
   clearTimeout(musicTimer);
-  if(on) playSong(); else if(actx){ actx.close(); actx=null }
+  if(on) playSong(); else if(musicBus){ musicBus.disconnect(); musicBus=null }
 }
 $('#soundBtn').addEventListener('click',()=>setMusic(!musicOn));
+$('#weirdBtn').addEventListener('click',()=>setWeird(!weirdOn));
 
 /* ---------- hero decorations ---------- */
 (function horizon(){
@@ -751,7 +865,7 @@ addEventListener('pointermove',e=>{
 
 /* disco easter eggs: click sun 5x or Konami code */
 let sunClicks=0;
-$('#sun').addEventListener('click',()=>{ blip(); if(++sunClicks>=5){ sunClicks=0; disco() } else toast(`☀️ ${5-sunClicks} more…`,900) });
+$('#sun').addEventListener('click',()=>{ weirdBy('🎯'); if(++sunClicks>=5){ sunClicks=0; disco() } else toast(`☀️ ${5-sunClicks} more…`,900) });
 const KONAMI='ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a'; let kbuf=[];
 addEventListener('keydown',e=>{ kbuf=[...kbuf,e.key].slice(-10); if(kbuf.join(',')===KONAMI) disco() });
 function disco(){ const on=document.body.classList.toggle('disco'); toast(on?'🪩 DISCO MODE ACTIVATED 🪩':'Disco mode off (boo)'); if(on){fanfare();confetti(120)} }
@@ -759,49 +873,68 @@ function disco(){ const on=document.body.classList.toggle('disco'); toast(on?'�
 /* ---------- STEP 1: destinations ---------- */
 function renderDests(){
   const box=$('#dests');
-  box.innerHTML=DESTS.map(d=>`<button class="dest" data-id="${d.id}" type="button">
-    <span class="tp">${d.tp}</span><span class="em">${d.em}</span><span class="nm">${d.nm}</span><span class="wh">${d.wh}</span><span class="jk">${d.jk}</span></button>`).join('')+
+  box.innerHTML=DESTS.map(d=>`<button class="dest${d.rec?' rec':''}${d.off?' off':''}" data-id="${d.id}" type="button"${d.off?' aria-disabled="true"':''}>
+    ${d.rec?'<span class="badge">⭐ AGENTS’ PICK</span>':''}<span class="tp">${d.tp}</span><span class="em">${d.em}</span><span class="nm">${d.nm}</span><span class="wh">${d.wh}</span><span class="jk">${d.jk}</span></button>`).join('')+
     `<div class="dest custom" data-id="custom" role="button" tabindex="0"><span class="em">✏️</span><span class="nm">Somewhere else</span><span class="jk">Got a secret dream spot? Type it in!</span><input id="customDest" placeholder="e.g. Hawaii 🌺" maxlength="60"></div>`;
-  box.addEventListener('click',e=>{ const c=e.target.closest('.dest'); if(!c) return; pickDest(c.dataset.id, e.target.id==='customDest') });
+  box.addEventListener('click',e=>{ const c=e.target.closest('.dest'); if(!c) return;
+    if(c.classList.contains('off')){ const d=DESTS.find(x=>x.id===c.dataset.id); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); weirdBy('🎺'); toast(d.offMsg,3200); return }
+    pickDest(c.dataset.id, e.target.id==='customDest') });
   $('#customDest').addEventListener('input',e=>{ state.custom=e.target.value.trim(); pickDest('custom',true) });
 }
 function pickDest(id, silent){
   state.dest=id; $$('.dest').forEach(x=>x.classList.toggle('sel',x.dataset.id===id));
-  if(id==='custom'){ if(!silent) $('#customDest').focus() } else { blip(); hint(0,'') ;
-    const d=DESTS.find(x=>x.id===id); toast(`${d.em} ${d.nm}? Excellent taste.`) }
+  if(id==='custom'){ if(!silent) $('#customDest').focus(); return }
+  blip(); hint(0,'');
+  const d=DESTS.find(x=>x.id===id); toast(d.rec?`${d.em} ${d.nm}! The agents are doing a little happy dance 💃`:`${d.em} ${d.nm}? Excellent taste.`);
 }
 function destInfo(){
   if(state.dest==='custom') return {em:'✏️',nm:state.custom||'Somewhere else',wh:'Custom destination',code:(state.custom||'???').replace(/[^a-z]/gi,'').slice(0,3).toUpperCase().padEnd(3,'?')};
   return DESTS.find(d=>d.id===state.dest);
 }
 $('#spinBtn').addEventListener('click',()=>{
-  const cards=$$('.dest').filter(c=>c.dataset.id!=='custom'); const btn=$('#spinBtn'); btn.disabled=true;
-  const target=Math.random()*cards.length|0; let i=0, steps=cards.length*2+target, delay=60;
-  (function tick(){ cards.forEach(c=>c.classList.remove('flash')); const c=cards[i%cards.length]; c.classList.add('flash'); tone(300+(i%cards.length)*60,ac()?ac().currentTime:0,.05,'square',.03);
+  const cards=$$('.dest').filter(c=>c.dataset.id!=='custom'&&!c.classList.contains('off')); const btn=$('#spinBtn'); btn.disabled=true;
+  // agents' picks are 3x more likely to win. totally fair. 😇
+  const pool=cards.flatMap((c,i)=>c.classList.contains('rec')?[i,i,i]:[i]);
+  const target=pool[Math.random()*pool.length|0]; let i=0, steps=cards.length*2+target, delay=60;
+  (function tick(){ cards.forEach(c=>c.classList.remove('flash')); const c=cards[i%cards.length]; c.classList.add('flash'); tone(300+(i%cards.length)*60,now(),.05,'square',.03);
     if(i>=steps){ setTimeout(()=>{ c.classList.remove('flash'); pickDest(c.dataset.id); c.scrollIntoView({behavior:'smooth',block:'center'}); btn.disabled=false; confetti(40) },250); return }
     i++; delay*=1.07; setTimeout(tick,delay) })();
 });
 
-/* ---------- STEP 2: dates ---------- */
+/* ---------- STEP 2: free windows ---------- */
 const today=new Date(); today.setHours(0,0,0,0);
-const tomorrow=new Date(today); tomorrow.setDate(tomorrow.getDate()+1);
-$('#dDep').min=iso(tomorrow); $('#dRet').min=iso(tomorrow);
-function setDates(){
-  state.dep=$('#dDep').value; state.ret=$('#dRet').value;
-  if(state.dep){ const m=parse(state.dep); m.setDate(m.getDate()+1); $('#dRet').min=iso(m) }
-  const out=$('#nights');
-  if(!state.dep||!state.ret){ out.innerHTML='&gt; AWAITING DATES<span class="blink">_</span>'; return }
-  const n=nightsBetween(state.dep,state.ret);
-  if(n<=0){ out.innerHTML='&gt; ERROR: Time travel not included in package. Return must be after take-off.'; return }
-  const quip = n<=3?'A quick defrost. Efficient!':n<=7?'Perfect tan-to-effort ratio.':n<=10?'Chef\'s kiss. Very balanced.':n<=14?'Your coworkers will forget your face.':n<=21?'Are you… moving there?':'OK this is basically emigration.';
-  out.innerHTML=`&gt; ${n} NIGHT${n>1?'S':''} OF SUNSHINE. ${quip}<span class="blink">_</span>`;
-  $$('#lenChips .chip').forEach(c=>c.classList.toggle('on',+c.dataset.len===n));
+const addDays=(d,n)=>{ const x=new Date(d); x.setDate(x.getDate()+n); return x };
+const tomorrow=addDays(today,1);
+const winOk=w=>w.from&&w.to&&nightsBetween(w.from,w.to)>0;
+const validWindows=()=>state.windows.filter(winOk);
+const lenLabel=n=>LENS[n]||LENS[7];
+function renderWindows(){
+  $('#windows').innerHTML=state.windows.map((w,i)=>`<div class="wrow" data-i="${i}"><span class="wn">FREE WINDOW #${i+1}</span>
+    <div><label for="wf${i}">🛫 FREE FROM</label><input type="date" id="wf${i}" data-k="from" value="${w.from}" min="${iso(tomorrow)}"></div>
+    <div><label for="wt${i}">🛬 UNTIL</label><input type="date" id="wt${i}" data-k="to" value="${w.to}" min="${iso(w.from?addDays(parse(w.from),1):tomorrow)}"></div>
+    <button class="rm" type="button" aria-label="Remove window ${i+1}" ${state.windows.length<2?'hidden':''}>✕</button></div>`).join('');
+  $('#addWin').style.display=state.windows.length>=5?'none':'';
+  updateNights();
 }
-['dDep','dRet'].forEach(id=>$('#'+id).addEventListener('change',()=>{ setDates(); hint(1,'') }));
-$('#flex').addEventListener('change',e=>{ state.flex=e.target.checked; if(state.flex) toast('🧘 Flexible queen. The agents love you.') });
-$('#lenChips').addEventListener('click',e=>{ const c=e.target.closest('.chip'); if(!c) return; blip();
-  if(!$('#dDep').value){ const d=new Date(today); d.setDate(d.getDate()+30); $('#dDep').value=iso(d) }
-  const r=parse($('#dDep').value); r.setDate(r.getDate()+(+c.dataset.len)); $('#dRet').value=iso(r); setDates(); hint(1,'') });
+$('#windows').addEventListener('change',e=>{ const inp=e.target.closest('input'); if(!inp) return;
+  const i=+inp.closest('.wrow').dataset.i; state.windows[i][inp.dataset.k]=inp.value;
+  if(inp.dataset.k==='from') $('#wt'+i).min=iso(inp.value?addDays(parse(inp.value),1):tomorrow);
+  hint(1,''); updateNights() });
+$('#windows').addEventListener('click',e=>{ const rm=e.target.closest('.rm'); if(!rm) return; blip(false); state.windows.splice(+rm.closest('.wrow').dataset.i,1); renderWindows() });
+$('#addWin').addEventListener('click',()=>{ blip(); state.windows.push({from:'',to:''}); renderWindows();
+  toast(['More freedom! 🕊️','Ooh, a busy schedule of doing nothing 😎','The agents love options 💼','Wow. Very free. Much vacation.'][state.windows.length%4]) });
+$('#lenChips').addEventListener('click',e=>{ const c=e.target.closest('.chip'); if(!c) return; blip(); state.len=+c.dataset.len;
+  $$('#lenChips .chip').forEach(x=>x.classList.toggle('on',x===c)); updateNights() });
+function updateNights(){
+  const out=$('#nights'), v=validWindows();
+  if(state.windows.some(w=>w.from&&w.to&&!winOk(w))){ out.innerHTML='&gt; ERROR: Time travel not included. "Until" must be after "from".<span class="blink">_</span>'; return }
+  if(!v.length){ out.innerHTML='&gt; AWAITING FREE DATES<span class="blink">_</span>'; return }
+  const total=v.reduce((a,w)=>a+nightsBetween(w.from,w.to)+1,0), longest=Math.max(...v.map(w=>nightsBetween(w.from,w.to)));
+  let msg=`&gt; ${v.length} FREE WINDOW${v.length>1?'S':''} · ${total} FREE DAYS. `;
+  if(state.len&&longest<state.len-1) msg+=`Longest window is ${longest} night${longest>1?'s':''}. The agents will get creative 🧐`;
+  else msg+=total<=4?'Tight, but we can work with that! ⚡':total<=10?'Perfect tan-to-effort ratio. 🌞':total<=21?'So. Much. Freedom. 🕊️':'Do you… even have a job? Iconic. 👑';
+  out.innerHTML=msg+'<span class="blink">_</span>';
+}
 
 /* ---------- STEP 3: vibe ---------- */
 $('#crewChips').addEventListener('click',e=>{ const c=e.target.closest('.chip'); if(!c) return; blip();
@@ -817,10 +950,10 @@ $('#note').addEventListener('input',e=>state.note=e.target.value);
 
 /* ---------- STEP 4: receipt ---------- */
 function renderReceipt(){
-  const d=destInfo(); const n=nightsBetween(state.dep,state.ret);
+  const d=destInfo(), v=validWindows();
   const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;
   $('#receipt').innerHTML=`<h4>YEVA TRAVEL AGENCY™</h4><div class="cen">Order #${bookingRef()}<br>${new Date().toLocaleString('en-GB')}</div><div class="dash"></div>
-    ${row('Destination',`${d.em} ${esc(d.nm)}`)}${row('Take off',fmt(state.dep))}${row('Come back',fmt(state.ret))}${row('Nights',n+(state.flex?' (flexible)':''))}
+    ${row('Destination',`${d.em} ${esc(d.nm)}`)}${v.map((w,i)=>row(v.length>1?`Free window #${i+1}`:'Free',`${fmtShort(w.from)} → ${fmtShort(w.to)}`)).join('')}${row('Trip length',lenLabel(state.len))}${row('Exact dates','🤫 agents decide')}
     ${row('Crew',esc(state.crew||'Agents decide 🤷'))}${row('Vibe',esc(vibeLabel(state.vibe)[1])+' '+state.vibe+'/100')}
     ${state.musts.length?row('Must-haves',esc(state.musts.join(', '))):''}
     ${state.note?`<div class="dash"></div><div>Note: "${esc(state.note)}"</div>`:''}
@@ -839,8 +972,10 @@ function validate(i){
     if(state.dest==='custom'&&!state.custom) return hint(0,'> Type your dream destination ✏️'),false;
   }
   if(i===1){
-    if(!state.dep||!state.ret) return hint(1,'> Need both dates! 📅'),false;
-    if(nightsBetween(state.dep,state.ret)<=0) return hint(1,'> Come back AFTER you leave 😅'),false;
+    if(state.windows.some(w=>!!w.from!==!!w.to)) return hint(1,'> Each window needs a FROM and an UNTIL 📅'),false;
+    if(state.windows.some(w=>w.from&&w.to&&!winOk(w))) return hint(1,'> "Until" must come AFTER "from" 😅'),false;
+    if(!validWindows().length) return hint(1,'> When are you free? Add at least one window 📅'),false;
+    state.windows=validWindows(); renderWindows();
   }
   return true;
 }
@@ -867,7 +1002,7 @@ function dodge(e){
   dodges++; no.textContent=NO_TEXTS[Math.min(dodges,NO_TEXTS.length-1)];
   const w=Math.min(innerWidth,460)/2-70; const x=(Math.random()*2-1)*w, y=(Math.random()*-1)*90-10;
   no.style.transform=dodges>=NO_TEXTS.length-1?'':`translate(${x}px,${y}px) rotate(${(Math.random()*30-15)|0}deg)`;
-  tone(200+dodges*80,ac()?ac().currentTime:0,.08,'sawtooth',.03);
+  dodges%3===1?quack(now()):tone(200+dodges*80,now(),.08,'sawtooth',.03);
 }
 $('#sureNo').addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') dodge() });
 $('#sureNo').addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') dodge(e) });
@@ -884,21 +1019,22 @@ async function startBooking(){
   for(let i=0;i<PROC_MSGS.length;i++){
     const [ic,m]=PROC_MSGS[i]; icon.textContent=ic; msg.textContent='> '+m;
     bar.style.width=Math.round((i+1)/PROC_MSGS.length*100)+'%';
-    tone(400+i*70,ac()?ac().currentTime:0,.08,'square',.03);
+    tone(400+i*70,now(),.08,'square',.03);
     await new Promise(r=>setTimeout(r,i===PROC_MSGS.length-1?600:750+Math.random()*350));
   }
   const ok=await notifyP;
-  const booking={...state, ref:bookingRef(), at:new Date().toISOString(), notified:ok};
+  const booking={...JSON.parse(JSON.stringify(state)), ref:bookingRef(), at:new Date().toISOString(), notified:ok};
   if(!TEST) try{ localStorage.setItem(STORE_KEY,JSON.stringify(booking)) }catch(e){}
   closeOv('#proc'); showTicket(booking, ok);
 }
 
 /* ---------- notifications (ntfy.sh) ---------- */
 function bookingMessage(){
-  const d=destInfo(); const n=nightsBetween(state.dep,state.ret);
+  const d=destInfo(), v=validWindows();
   return [
     `📍 Destination: ${d.nm}${state.dest==='custom'?' (custom)':''} ${d.em}`,
-    `📅 Dates: ${fmt(state.dep)} → ${fmt(state.ret)} (${n} nights)${state.flex?' — flexible ±few days':''}`,
+    `📅 Free: ${v.map(w=>`${fmt(w.from)} → ${fmt(w.to)} (${nightsBetween(w.from,w.to)} nights)`).join(' | ')}`,
+    `⏱ Trip length: ${lenLabel(state.len)}`,
     `👯 Crew: ${state.crew||'Agents decide'}`,
     `🎚 Vibe: ${state.vibe}/100 — ${vibeLabel(state.vibe)[2]}`,
     state.musts.length?`✅ Must-haves: ${state.musts.join(', ')}`:'',
@@ -927,8 +1063,8 @@ function barcode(seed){
   return out;
 }
 function showTicket(b, ok){
-  Object.assign(state,{dest:b.dest,custom:b.custom,dep:b.dep,ret:b.ret,flex:b.flex,crew:b.crew,vibe:b.vibe,musts:b.musts,note:b.note}); REF=b.ref;
-  const d=destInfo(); const n=nightsBetween(b.dep,b.ret);
+  Object.assign(state,{dest:b.dest,custom:b.custom,windows:b.windows,len:b.len,crew:b.crew,vibe:b.vibe,musts:b.musts,note:b.note}); REF=b.ref;
+  const d=destInfo(), v=validWindows();
   $('#ticketHolder').innerHTML=`<div class="ticket">
     <div class="t-main">
       <div class="t-head"><span class="air">✈ YEVA AIR</span><span class="bp">BOARDING PASS<br>FIRST CLASS ★ OBVIOUSLY</span></div>
@@ -940,9 +1076,9 @@ function showTicket(b, ok){
         </div>
         <div class="t-fields">
           <div><small>PASSENGER</small><b>${esc(CONFIG.name.toUpperCase())} ★ B-DAY QUEEN</b></div>
-          <div><small>TAKE OFF</small><b>${fmt(b.dep)}</b></div>
-          <div><small>RETURN</small><b>${fmt(b.ret)}</b></div>
-          <div><small>NIGHTS</small><b>${n}${b.flex?' (flex)':''}</b></div>
+          <div><small>FREE WINDOW${v.length>1?'S':''}</small><b>${v.map(w=>`${fmtShort(w.from)} → ${fmtShort(w.to)}`).join('<br>')}</b></div>
+          <div><small>TRIP LENGTH</small><b>${esc(lenLabel(b.len).toUpperCase())}</b></div>
+          <div><small>EXACT DATES</small><b>🤫 TOP SECRET</b></div>
           <div><small>FLIGHT</small><b>YV 1996</b></div>
           <div><small>GATE</small><b>🎂 B-DAY</b></div>
           <div><small>BOARDING</small><b>WHENEVER U WANT</b></div>
@@ -955,12 +1091,13 @@ function showTicket(b, ok){
     <div class="t-stub">
       <div><small>SEAT</small><div class="seat">1A</div><b>window, next to the cake</b></div>
       <div><small>CLASS</small><b>BIRTHDAY ROYALTY</b></div>
-      <div><small>DATE</small><b>${fmtShort(b.dep)} → ${fmtShort(b.ret)}</b></div>
+      <div><small>DEPARTS</small><b>WHEN YOUR AGENTS SAY SO 🤫</b></div>
       <div class="barcode">${barcode(b.ref)}</div>
       <div class="ref">${esc(b.ref)}</div>
     </div>
   </div>`;
   setPager(ok);
+  weirdBy('📢');
   openOv('#ticketOv'); $('#ticketOv').scrollTop=0; confetti(220); $('#heroTicket').style.display='';
 }
 function setPager(ok){
@@ -1007,7 +1144,7 @@ function loop(){
 
 /* ---------- boot ---------- */
 function load(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) }catch(e){ return null } }
-renderDests(); setVibe();
+renderDests(); renderWindows(); setVibe();
 const saved=TEST?null:load();
 if(saved){
   $('#heroTicket').style.display='';
@@ -1016,7 +1153,7 @@ if(saved){
   $('#wClaim').onclick=()=>{ closeOv('#welcome'); showTicket(saved,saved.notified) };
   $('#wQuiet').onclick=()=>closeOv('#welcome');
 } else {
-  $('#wClaim').onclick=()=>{ closeOv('#welcome'); setMusic(true); confetti(160); setTimeout(()=>$('#book').scrollIntoView({behavior:'smooth'}),1400) };
+  $('#wClaim').onclick=()=>{ closeOv('#welcome'); setMusic(true); setWeird(true); confetti(160); setTimeout(()=>$('#book').scrollIntoView({behavior:'smooth'}),1400) };
   $('#wQuiet').onclick=()=>{ closeOv('#welcome'); confetti(80) };
 }
 setTimeout(()=>openOv('#welcome'),700);

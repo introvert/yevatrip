@@ -20,9 +20,18 @@ Open `index.html?test`. Test mode sends no notifications and saves nothing.
 
 ## Hosting (GitHub Pages)
 
-Repo → Settings → Pages → Deploy from branch → pick the branch, `/ (root)`. Send her the URL.
+`.github/workflows/pages.yml` publishes the site on every push. Live URL: **https://introvert.github.io/yevatrip/**
+
+If the first run fails with a "Pages not enabled" error: Repo → Settings → Pages → Source: **GitHub Actions**,
+then re-run the workflow (Actions tab → "Publish to GitHub Pages" → Run workflow).
+
+## What she fills in
+- **Where:** Thailand, Tulum (Mexico) and Bali (Indonesia) carry an "⭐ Agents' pick" badge and win the 🎰 spin 3× more often. Miami is shown as disabled.
+- **When:** one or more *free windows* (from → until) plus a preferred trip length. Exact flight dates stay "top secret": you choose them inside her windows.
+- **How:** crew, vibe, must-haves, a note.
 
 ## Easter eggs
+- 🔊 WEIRD button: ocean waves + a warped-cassette drone + random silly noises (seagull, dial-up modem, duck, sad trombone, airhorn…) with fake closed captions
 - Click the sun 5 times (or use the Konami code ↑↑↓↓←→←→BA) for 🪩 disco mode
 - ♫ MIDI button plays a chiptune Happy Birthday
 - Try clicking "No" on the "Are you sure?" dialog
