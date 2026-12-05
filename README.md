@@ -28,7 +28,8 @@ then re-run the workflow (Actions tab → "Publish to GitHub Pages" → Run work
 ## What she fills in
 - **Where:** Thailand, Tulum (Mexico) and Bali (Indonesia) carry an "⭐ Agents' pick" badge and win the 🎰 spin 3× more often. Miami is shown as disabled.
 - **When:** one or more *free windows* (from → until) plus a preferred trip length. Exact flight dates stay "top secret": you choose them inside her windows.
-- **How:** crew, vibe, must-haves, a note.
+- **How:** vibe, must-haves, a note. ("Who's coming?" is commented out in the HTML.)
+- Each notification also includes her approximate location (country/city from her IP via ipwho.is, falling back to geojs.io), timezone and browser language.
 
 ## Easter eggs
 - 🔊 WEIRD button: ocean waves + a warped-cassette drone + random silly noises (seagull, dial-up modem, duck, sad trombone, airhorn…) with fake closed captions

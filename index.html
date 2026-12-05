@@ -518,6 +518,7 @@ body.disco .hero,body.disco .book,body.disco .promises{animation:disco 1.2s line
         <div class="q">Customize your vibe 😎</div>
         <div class="q-sub">Totally optional. But very important.</div>
 
+        <!-- "Who's coming?" hidden for now — remove these comment markers to bring it back
         <div class="sec-label">👯 WHO'S COMING?</div>
         <div class="chips" id="crewChips" style="margin-top:0">
           <button class="chip" data-crew="Just me — main character energy 💅">💅 Just me</button>
@@ -525,6 +526,7 @@ body.disco .hero,body.disco .book,body.disco .promises{animation:disco 1.2s line
           <button class="chip" data-crew="The whole squad 👯">👯 The squad</button>
           <button class="chip" data-crew="Agents decide 🤷">🤷 Agents decide</button>
         </div>
+        -->
 
         <div class="sec-label">🎚️ VIBE-O-METER 3000</div>
         <div class="vibe-box">
@@ -940,7 +942,7 @@ function updateNights(){
 }
 
 /* ---------- STEP 3: vibe ---------- */
-$('#crewChips').addEventListener('click',e=>{ const c=e.target.closest('.chip'); if(!c) return; blip();
+$('#crewChips')?.addEventListener('click',e=>{ const c=e.target.closest('.chip'); if(!c) return; blip();
   state.crew=state.crew===c.dataset.crew?'':c.dataset.crew; $$('#crewChips .chip').forEach(x=>x.classList.toggle('on',x.dataset.crew===state.crew)) });
 function vibeLabel(v){ let r=VIBES[0]; VIBES.forEach(x=>{ if(v>=x[0]) r=x }); return r }
 function setVibe(){ state.vibe=+$('#vibe').value; const [,em,txt]=vibeLabel(state.vibe);
@@ -957,7 +959,7 @@ function renderReceipt(){
   const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;
   $('#receipt').innerHTML=`<h4>YEVA TRAVEL AGENCY™</h4><div class="cen">Order #${bookingRef()}<br>${new Date().toLocaleString('en-GB')}</div><div class="dash"></div>
     ${row('Destination',`${d.em} ${esc(d.nm)}`)}${v.map((w,i)=>row(v.length>1?`Free window #${i+1}`:'Free',`${fmtShort(w.from)} → ${fmtShort(w.to)}`)).join('')}${row('Trip length',lenLabel(state.len))}${row('Exact dates','🤫 agents decide')}
-    ${row('Crew',esc(state.crew||'Agents decide 🤷'))}${row('Vibe',esc(vibeLabel(state.vibe)[1])+' '+state.vibe+'/100')}
+    ${state.crew?row('Crew',esc(state.crew)):''}${row('Vibe',esc(vibeLabel(state.vibe)[1])+' '+state.vibe+'/100')}
     ${state.musts.length?row('Must-haves',esc(state.musts.join(', '))):''}
     ${state.note?`<div class="dash"></div><div>Note: "${esc(state.note)}"</div>`:''}
     <div class="dash"></div>${row('Flights','€ —')}${row('Hotel','€ —')}${row('Sunscreen','€ —')}${row('Birthday discount','−100%')}<div class="dash"></div>
@@ -1038,7 +1040,7 @@ function bookingMessage(){
     `📍 Destination: ${d.nm}${state.dest==='custom'?' (custom)':''} ${d.em}`,
     `📅 Free: ${v.map(w=>`${fmt(w.from)} → ${fmt(w.to)} (${nightsBetween(w.from,w.to)} nights)`).join(' | ')}`,
     `⏱ Trip length: ${lenLabel(state.len)}`,
-    `👯 Crew: ${state.crew||'Agents decide'}`,
+    state.crew?`👯 Crew: ${state.crew}`:'',
     `🎚 Vibe: ${state.vibe}/100 — ${vibeLabel(state.vibe)[2]}`,
     state.musts.length?`✅ Must-haves: ${state.musts.join(', ')}`:'',
     state.note?`💌 Note: ${state.note}`:'',
@@ -1053,10 +1055,33 @@ async function ntfy(title,message,tags,priority=4){
     return r.ok;
   }catch(e){ return false }
 }
-function notify(message){ return ntfy(`🎉 ${CONFIG.name.toUpperCase()} BOOKED HER TRIP!`, message, ['tada','palm_tree','airplane'], 5) }
+/* ---------- rough location (country/city from IP, for the agents' eyes only) ---------- */
+let geoP=null;
+function withTimeout(p,ms){ return Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]) }
+function flagOf(cc){ return cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0))):'🏳️' }
+function getGeo(){
+  if(geoP) return geoP;
+  const tz=(()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone }catch(e){ return '' } })();
+  const lang=navigator.language||'';
+  const tryJson=url=>fetch(url).then(r=>r.ok?r.json():null).catch(()=>null);
+  geoP=withTimeout((async()=>{
+    let g=await tryJson('https://ipwho.is/');
+    if(g&&g.success!==false&&g.country) return {country:g.country,cc:g.country_code,city:g.city,region:g.region};
+    g=await tryJson('https://get.geojs.io/v1/ip/geo.json');
+    if(g&&g.country) return {country:g.country,cc:g.country_code,city:g.city,region:g.region};
+    return null;
+  })(),5000).then(g=>({...(g||{}),tz,lang}));
+  return geoP;
+}
+async function geoLine(){
+  const g=await getGeo();
+  const place=g.country?`${flagOf(g.cc)} ${[g.city,g.country].filter(Boolean).join(', ')}`:'🌍 Unknown (location lookup blocked)';
+  return `🌍 Location: ${place}${g.tz?` · 🕐 ${g.tz}`:''}${g.lang?` · 🗣 ${g.lang}`:''}`;
+}
+async function notify(message){ return ntfy(`🎉 ${CONFIG.name.toUpperCase()} BOOKED HER TRIP!`, message+'\n'+await geoLine(), ['tada','palm_tree','airplane'], 5) }
 if(CONFIG.notifyOnOpen && !TEST){
   try{ if(!localStorage.getItem('yevatrip-opened')){ localStorage.setItem('yevatrip-opened','1');
-    ntfy(`👀 ${CONFIG.name} opened the travel site!`,'The surprise has begun. Stand by for her booking…',['eyes'],3) } }catch(e){}
+    geoLine().then(l=>ntfy(`👀 ${CONFIG.name} opened the travel site!`,'The surprise has begun. Stand by for her booking…\n'+l,['eyes'],3)) } }catch(e){}
 }
 
 /* ---------- ticket ---------- */
