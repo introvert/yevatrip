@@ -500,10 +500,10 @@ body.disco .hero,body.disco .book,body.disco .promises{animation:disco 1.2s line
         <div class="sec-label">⏱️ HOW LONG SHOULD THE ESCAPE BE?</div>
         <div class="chips" id="lenChips" style="margin-top:0">
           <button class="chip" data-len="4">🏃 Long weekend</button>
-          <button class="chip on" data-len="7">🌴 About a week</button>
+          <button class="chip" data-len="7">🌴 About a week</button>
           <button class="chip" data-len="10">🍹 ~10 days</button>
           <button class="chip" data-len="14">🙈 Two weeks (boss won't notice)</button>
-          <button class="chip" data-len="0">🤑 As long as possible</button>
+          <button class="chip on" data-len="0">🤑 As long as possible</button>
         </div>
         <div class="nights" id="nights">&gt; AWAITING DATES<span class="blink">_</span></div>
         <div class="panel-nav">
@@ -594,7 +594,6 @@ body.disco .hero,body.disco .book,body.disco .promises{animation:disco 1.2s line
       </div>
       <div class="dlg-btns">
         <button class="w95btn primary" id="wClaim">Claim it! 🎁</button>
-        <button class="w95btn" id="wQuiet">Claim quietly 🤫</button>
       </div>
     </div>
   </div>
@@ -713,7 +712,7 @@ const nightsBetween=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),ms)}
 
 /* ---------- state ---------- */
-const state = {dest:null, custom:'', windows:[{from:'',to:''}], len:7, crew:'', vibe:50, musts:[], note:''};
+const state = {dest:null, custom:'', windows:[{from:'',to:''}], len:0, crew:'', vibe:50, musts:[], note:''};
 
 /* ---------- audio: chiptune synth + weird ambience (all generated, no files) ---------- */
 let actx=null, master=null, musicBus=null, musicOn=false, musicTimer=null;
@@ -1202,12 +1201,10 @@ const saved=TEST?null:load();
 if(saved){
   $('#heroTicket').style.display='';
   $('#wText').innerHTML=`<b>Welcome back, ${esc(CONFIG.name)}! 🌴</b><br><br>Your escape is already booked (ref <b>${esc(saved.ref)}</b>).<br>Want to see your ticket again?`;
-  $('#wClaim').textContent='Show my ticket 🎫'; $('#wQuiet').textContent='Just browsing';
+  $('#wClaim').textContent='Show my ticket 🎫';
   $('#wClaim').onclick=()=>{ closeOv('#welcome'); showTicket(saved,saved.notified) };
-  $('#wQuiet').onclick=()=>closeOv('#welcome');
 } else {
   $('#wClaim').onclick=()=>{ closeOv('#welcome'); setMusic(true); setWeird(true); confetti(160); setTimeout(()=>$('#book').scrollIntoView({behavior:'smooth'}),1400) };
-  $('#wQuiet').onclick=()=>{ closeOv('#welcome'); confetti(80) };
 }
 setTimeout(()=>openOv('#welcome'),700);
 if(TEST) toast('🧪 TEST MODE — nothing is sent or saved',3500);
